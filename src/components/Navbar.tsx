@@ -9,13 +9,12 @@ export const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 px-6 py-6 flex items-center justify-between pointer-events-none"
     >
       {/* Logo - Left */}
-      <div className="flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-md rounded-2xl border border-white/40 shadow-sm pointer-events-auto">
-        <div className="w-8 h-8 bg-gradient-to-tr from-orange-400 to-pink-500 rounded-lg flex items-center justify-center">
-          <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" />
-          </svg>
-        </div>
-        <span className="font-black tracking-tight text-gray-900">Dream360</span>
+      <div className="pointer-events-auto">
+        <img 
+          src="/LogoDream360.png" 
+          alt="Dream360" 
+          className="h-16 w-auto object-contain"
+        />
       </div>
       
       {/* Menu - Center */}

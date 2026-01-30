@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Sparkles, Send } from 'lucide-react';
 import { Panorama360 } from './Panorama360';
 
-export const Hero = () => {
+interface HeroProps {
+  onGenerate?: (prompt: string) => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onGenerate }) => {
+  const [prompt, setPrompt] = useState('');
+
+  const handleGenerate = () => {
+    if (prompt.trim() && onGenerate) {
+      onGenerate(prompt);
+    }
+  };
+
   return (
     <section className="relative pt-44 pb-32 px-4 overflow-hidden min-h-screen flex flex-col items-center">
       {/* Nền gradient giống ảnh: trên-trái peach/orange → giữa hồng tím → dưới-phải xanh aqua, mượt ethereal */}
@@ -48,9 +60,16 @@ export const Hero = () => {
             <input 
               type="text" 
               placeholder="A cozy futuristic living room..." 
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleGenerate()}
               className="flex-1 bg-transparent outline-none text-gray-800 placeholder:text-gray-400 text-lg font-bold"
             />
-            <button className="relative bg-gradient-to-r from-[#ff5db1] to-[#a066ff] text-white px-10 py-4 rounded-full font-black text-lg flex items-center gap-2 hover:scale-[1.05] transition-all active:scale-95 shadow-[0_15px_30px_-8px_rgba(255,93,177,0.4)] overflow-hidden group/btn">
+            <button 
+              onClick={handleGenerate}
+              disabled={!prompt.trim()}
+              className="relative bg-gradient-to-r from-[#ff5db1] to-[#a066ff] text-white px-10 py-4 rounded-full font-black text-lg flex items-center gap-2 hover:scale-[1.05] transition-all active:scale-95 shadow-[0_15px_30px_-8px_rgba(255,93,177,0.4)] overflow-hidden group/btn disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover/btn:animate-[shimmer_1.5s_infinite] pointer-events-none" />
               Generate <Send className="w-4 h-4" />
             </button>
