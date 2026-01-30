@@ -3,16 +3,13 @@ import { motion } from 'motion/react';
 import { Sparkles, Send } from 'lucide-react';
 import { Panorama360 } from './Panorama360';
 
-interface HeroProps {
-  onGenerate?: (prompt: string) => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onGenerate }) => {
+export const Hero = () => {
   const [prompt, setPrompt] = useState('');
 
   const handleGenerate = () => {
-    if (prompt.trim() && onGenerate) {
-      onGenerate(prompt);
+    if (prompt.trim()) {
+      console.log('Generate with prompt:', prompt);
+      // TODO: Implement generation logic later
     }
   };
 

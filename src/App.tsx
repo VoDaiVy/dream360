@@ -8,41 +8,60 @@ import { StyleShowcase } from './components/StyleShowcase';
 import { Testimonials } from './components/Testimonials';
 import { CTA } from './components/CTA';
 import { Footer } from './components/Footer';
+import { AuthModalStandalone } from './components/AuthModalStandalone';
+import { Explore } from './components/Explore';
 
 export default function App() {
-  const [isStudioMode, setIsStudioMode] = useState(false);
-  const [userPrompt, setUserPrompt] = useState('');
+  // 1. State quản lý Modal Đăng nhập/Đăng ký
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalState, setAuthModalState] = useState<'login' | 'register'>('login');
 
-  const handleGenerate = (prompt: string) => {
-    setUserPrompt(prompt);
-    setIsStudioMode(true);
+  // 2. State quản lý chuyển trang (Home <-> Explore)
+  const [currentPage, setCurrentPage] = useState<'home' | 'explore'>('home');
+
+  // Hàm xử lý chuyển trang và cuộn lên đầu
+  const handleNavigate = (page: 'home' | 'explore') => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const handleExitStudio = () => {
-    setIsStudioMode(false);
-  };
-
-  if (isStudioMode) {
-    return (
-      <Studio
-        initialPrompt={userPrompt}
-        onExit={handleExitStudio}
-      />
-    );
-  }
 
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-violet-100 selection:text-violet-900 overflow-x-hidden">
-      <Navbar />
+      
+      {/* Navbar: Truyền hàm mở login và hàm chuyển trang xuống */}
+      <Navbar 
+        onOpenAuth={(state) => { setAuthModalState(state); setAuthModalOpen(true); }} 
+        onNavigate={handleNavigate}
+        currentPage={currentPage}
+      />
+
+      {/* Modal Đăng nhập (Luôn hiển thị nếu isOpen=true) */}
+      <AuthModalStandalone
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        initialState={authModalState}
+      />
+
       <main className="relative">
-        <Hero onGenerate={handleGenerate} />
-        <StatsBanner />
-        <HowItWorks />
-        <Features />
-        <StyleShowcase />
-        <Testimonials />
-        <CTA />
+        {currentPage === 'home' ? (
+          /* === GIAO DIỆN TRANG CHỦ === */
+          <>
+            <Hero /> 
+            <StatsBanner />
+            <HowItWorks />
+            <Features />
+            <StyleShowcase />
+            <Testimonials />
+            <CTA />
+          </>
+        ) : (
+          /* === GIAO DIỆN TRANG EXPLORE === */
+          <div className="animate-fade-in">
+             <Explore />
+          </div>
+        )}
       </main>
+      
       <Footer />
     </div>
   );
