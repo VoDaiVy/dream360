@@ -1,9 +1,14 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { User } from 'lucide-react';
 
-export const Navbar = () => {
+interface NavbarProps {
+  onOpenAuth?: (state: 'login' | 'register') => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
   return (
-    <motion.nav 
+    <motion.nav
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       className="fixed top-0 left-0 right-0 z-50 px-6 py-6 flex items-center justify-between pointer-events-none"
@@ -17,26 +22,38 @@ export const Navbar = () => {
         </div>
         <span className="font-black tracking-tight text-gray-900">Dream360</span>
       </div>
-      
+
       {/* Menu - Center */}
       <div className="hidden md:flex items-center gap-8 px-8 py-3 bg-white/80 backdrop-blur-xl border border-white/50 rounded-full shadow-lg pointer-events-auto ring-1 ring-black/5">
         <a href="#" className="text-sm font-bold text-gray-600 hover:text-black transition-colors">Home</a>
         <a href="#" className="text-sm font-bold text-gray-600 hover:text-black transition-colors">Explore</a>
-        <a href="#" className="text-sm font-bold text-orange-500 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span>
+        <a href="#" className="text-sm font-bold text-orange-500 flex items-center gap-1.5 cursor-pointer" onClick={(e) => { e.preventDefault(); onOpenAuth?.('register'); }}>
+          <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse" />
           Create
         </a>
       </div>
 
       {/* Login - Right */}
       <div className="flex items-center gap-2 pointer-events-auto">
-        <button className="flex items-center gap-3 px-5 py-2.5 bg-white/80 backdrop-blur-md rounded-2xl border border-white/40 shadow-sm font-bold text-sm hover:bg-white transition-all">
-          Login
-          <div className="w-6 h-6 bg-orange-100 rounded-full border border-orange-200 flex items-center justify-center overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100" alt="User" className="w-full h-full object-cover" />
+        <motion.button
+          onClick={() => onOpenAuth?.('login')}
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.95 }}
+          className="group flex items-center gap-3 px-5 py-2.5 bg-white/80 backdrop-blur-md rounded-2xl border border-white/40 shadow-sm font-bold text-sm hover:bg-white transition-all relative overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none" />
+          <span className="relative z-10">Login</span>
+          <div className="relative z-10 w-7 h-7 bg-orange-100 rounded-full border border-orange-200 flex items-center justify-center overflow-hidden group-hover:bg-orange-500 transition-colors">
+            <User className="w-4 h-4 text-orange-600 group-hover:text-white transition-colors" />
           </div>
-        </button>
+        </motion.button>
       </div>
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes shimmer {
+          100% { transform: translateX(100%); }
+        }
+      `}} />
     </motion.nav>
   );
 };
